@@ -1,0 +1,23 @@
+{
+  "name": "excel-report-processor",
+  "version": "1.0.0",
+  "description": "Excel 파일에서 '이수'를 '참여'로 변경하는 TypeScript 스크립트",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["excel", "typescript", "nodejs"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0"
+  },
+  "dependencies": {
+    "xlsx-populate": "^1.21.0"
+  }
+}
