@@ -26,24 +26,13 @@ async function processExcelFile(): Promise<void> {
     const sheetNames = workbook.sheets().map((sheet: any) => sheet.name());
     console.log("사용 가능한 시트:", sheetNames);
 
-    // 'edu-com-record-2025-0820' 시트 찾기
-    const targetSheetName = "edu-com-record-2025-0820";
-    const alternativeSheetName = "edu-com-record-2025-0820.xlsx";
+    // 시트 찾기
+    const targetSheetName = "데이터 입력 템플릿";
 
     let worksheet = workbook.sheet(targetSheetName);
 
     if (!worksheet) {
-      // 시트 이름에 .xlsx가 포함된 경우 확인
-      worksheet = workbook.sheet(alternativeSheetName);
-
-      if (worksheet) {
-        console.log(`'${alternativeSheetName}' 시트를 찾았습니다.`);
-      } else {
-        console.log(
-          `'${targetSheetName}' 또는 '${alternativeSheetName}' 시트를 찾을 수 없습니다. 첫 번째 시트를 사용합니다.`,
-        );
-        worksheet = workbook.sheet(0);
-      }
+      worksheet = workbook.sheet(2);
     } else {
       console.log(`'${targetSheetName}' 시트를 찾았습니다.`);
     }
@@ -59,50 +48,20 @@ async function processExcelFile(): Promise<void> {
     }
 
     // 1단계: H2, H3 셀의 '이수'를 '참여'로 변경
-    console.log("\n1단계: H2, H3 셀 처리 중...");
+    console.log("\n1단계: J13 셀 처리 중...");
 
-    const h2Value = worksheet.cell("H1242").value();
-    const h3Value = worksheet.cell("H1243").value();
+    const value = worksheet.cell("J13").value();
 
-    console.log(`H2 현재 값: ${h2Value}`);
-    console.log(`H3 현재 값: ${h3Value}`);
+    console.log(`H2 현재 값: ${value}`);
 
-    if (h2Value === "이수") {
-      worksheet.cell("H2").value("참여");
-      console.log('H2: "이수" → "참여"로 변경됨');
-    }
-
-    if (h3Value === "이수") {
-      worksheet.cell("H3").value("참여");
-      console.log('H3: "이수" → "참여"로 변경됨');
+    if (value === 5236) {
+      const targetValue = 5500;
+      worksheet.cell("J13").value(targetValue);
+      console.log(`J13: ${value} → ${targetValue}로 변경됨`);
     }
 
     // ex2.xlsx로 저장
-    const output1Path = path.join(__dirname, "../ex2.xlsx");
-    await workbook.toFileAsync(output1Path);
-    console.log(`1단계 완료: ${output1Path} 저장됨`);
-
-    // 2단계: H10, H11 셀의 '이수'를 '참여'로 변경
-    console.log("\n2단계: H10, H11 셀 처리 중...");
-
-    const h10Value = worksheet.cell("H10").value();
-    const h11Value = worksheet.cell("H11").value();
-
-    console.log(`H10 현재 값: ${h10Value}`);
-    console.log(`H11 현재 값: ${h11Value}`);
-
-    if (h10Value === "이수") {
-      worksheet.cell("H10").value("참여");
-      console.log('H10: "이수" → "참여"로 변경됨');
-    }
-
-    if (h11Value === "이수") {
-      worksheet.cell("H11").value("참여");
-      console.log('H11: "이수" → "참여"로 변경됨');
-    }
-
-    // ex3.xlsx로 저장
-    const output2Path = path.join(__dirname, "../ex3.xlsx");
+    const output2Path = path.join(__dirname, "../ex2.xlsx");
     await workbook.toFileAsync(output2Path);
     console.log(`2단계 완료: ${output2Path} 저장됨`);
 
